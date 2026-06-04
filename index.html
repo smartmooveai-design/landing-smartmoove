@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Import | El Software IA para Importadores de Vehículos</title>
+    <style>
+        :root {
+            --primary: #2563eb; /* Azul tecnológico */
+            --primary-dark: #1d4ed8;
+            --text-main: #0f172a; /* Casi negro para titulares */
+            --text-muted: #475569; /* Gris para párrafos */
+            --bg-color: #f8fafc;
+            --success: #10b981; /* Verde para los ahorros */
+            --grid-color: rgba(203, 213, 225, 0.4);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Cuadrícula de fondo estilo SaaS moderno */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 120px 0 80px 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pill {
+            background: #e0e7ff;
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- TARJETAS DE VALOR (FEATURES) --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding-bottom: 120px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        /* Tarjeta central destacada */
+        .card-featured {
+            border: 2px solid var(--primary);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+
+        .badge-ai {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .metric {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 2.5rem; }
+            .features { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">
+                <span>■</span> Smart Import
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Cómo funciona</a></li>
+                <li><a href="#">Calculadora de rutas</a></li>
+                <li><a href="#">Para profesionales</a></li>
+                <li><a href="#">Precios</a></li>
+            </ul>
+            <div style="display: flex; gap: 12px;">
+                <a href="#" class="btn btn-outline">Iniciar sesión</a>
+                <a href="#" class="btn btn-primary">Crear cuenta</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="pill">Plataforma B2B & B2C para Importadores</div>
+            <h1>El viaje desde Alemania, <span>optimizado por IA.</span></h1>
+            <p>Introduce dónde compras el coche y dónde lo llevas. Smart Import cruza miles de datos al instante para diseñarte la ruta perfecta: menos peajes, gasolineras low-cost y hoteles con parking seguro.</p>
+            
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary" style="padding: 14px 28px; font-size: 1.05rem;">Probar una ruta gratis</a>
+                <a href="#" class="btn btn-outline" style="padding: 14px 28px; font-size: 1.05rem;">Ver demo en vídeo</a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <div class="card-icon">⛽</div>
+                <h3>Combustible a precio real</h3>
+                <p>No pares a ciegas en Francia. Nuestro algoritmo lee las bases de datos de combustibles en tiempo real y te avisa exactamente en qué salida de la autopista debes repostar para ahorrar al máximo.</p>
+                <div class="metric">-45€</div>
+                <div class="metric-label">Ahorro medio por depósito</div>
+            </div>
+
+            <div class="card card-featured">
+                <div class="badge-ai">MOTOR IA ACTIVO</div>
+                <div class="card-icon">🧠</div>
+                <h3>Planificación Inteligente</h3>
+                <p>Olvídate de tener 4 pestañas abiertas. La IA calcula tu tiempo de conducción, te busca hoteles con parking vallado justo donde te toca dormir y adapta la ruta si llevas remolque o bajas rodando.</p>
+                <a href="#" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">Simular viaje ahora</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🗺️</div>
+                <h3>Logística sin sorpresas</h3>
+                <p>Navega evitando zonas de bajas emisiones (ZBE) europeas no deseadas. Controla los costes exactos de peajes y genera un informe de gastos preciso antes de arrancar el coche nuevo.</p>
+                <div class="metric">100%</div>
+                <div class="metric-label">Previsión de costes</div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
